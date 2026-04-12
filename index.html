@@ -1,253 +1,354 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>ERP</title>
-  <link rel="stylesheet" href="index.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ERP</title>
+
+<link rel="stylesheet" href="index.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 </head>
+
 <body>
-  <header class="header">
-    <div class="menu-logo">
-      <img src="menu.png" alt="Menu" class="menu-icon" id="openMenu">
-      <span class="erp-title">ERP</span>
+
+<header class="header">
+  <div class="menu-logo">
+    <img src="menu.png" class="menu-icon" id="openMenu">
+    <span class="erp-title">ERP</span>
+  </div>
+  <img src="nhsLogo.png" class="nhs-logo">
+</header>
+
+<div id="sidebar" class="sidebar">
+  <span class="close-btn" id="closeMenu">&times;</span>
+
+  <div class="search-box">
+    <input type="text" placeholder="Pesquisar..." id="filtroInput">
+    <button><span>&#128269;</span></button>
+  </div>
+
+  <hr class="divider">
+
+  <div class="sidebar-section">
+    <div class="section-title" data-toggle="section">
+      Engenharia <span class="caret">▶</span>
     </div>
-    <img src="nhsLogo.png" alt="NHS Logo" class="nhs-logo">
-  </header>
-  <div id="sidebar" class="sidebar">
-    <span class="close-btn" id="closeMenu">&times;</span>
-    <div class="search-box">
-      <input type="text" placeholder="Pesquisar...">
-      <button><span>&#128269;</span></button>
-    </div>
-    <hr class="divider">
-    <div class="sidebar-section">
-      <div class="section-title" data-toggle="section">
-        Engenharia <span class="caret">▶</span>
-      </div>
-      <div class="subsection">
-        <button>Projetos</button>
-        <button>Materiais</button>
-        <button>Documentos Técnicos</button>
-        <button>Manutenção</button>
-      </div>
-    </div>
-    <div class="sidebar-section">
-      <div class="section-title" data-toggle="section">
-        Produção <span class="caret">▶</span>
-      </div>
-      <div class="subsection">
-        <button>Planejamento</button>
-        <button>Execução</button>
-        <button>Controle</button>
-      </div>
-    </div>
-    <div class="sidebar-section">
-      <div class="section-title" data-toggle="section">
-        Logística <span class="caret">▶</span>
-      </div>
-      <div class="subsection">
-        <button>Estoque</button>
-        <button>Expedição</button>
-        <button>Fornecedores</button>
-      </div>
-    </div>
-    <div class="sidebar-section">
-      <div class="section-title" data-toggle="section">
-        Qualidade <span class="caret">▶</span>
-      </div>
-      <div class="subsection">
-        <button>Testes</button>
-        <button>Certificações</button>
-        <button>Auditorias</button>
-      </div>
-    </div>
-    <div class="sidebar-section">
-      <div class="section-title" data-toggle="section">
-        Relatórios <span class="caret">▶</span>
-      </div>
-      <div class="subsection">
-        <button>Produção</button>
-        <button>Qualidade</button>
-        <button>Financeiro</button>
-        <button>Auditorias</button>
-      </div>
+    <div class="subsection">
+      <button>Projetos</button>
+      <button>Materiais</button>
+      <button>Documentos Técnicos</button>
+      <button>Manutenção</button>
     </div>
   </div>
-  <div id="overlay" class="overlay"></div>
-  <main class="content">
-    <section class="topo">
-      <div class="grafico">
-        <div style="width:400px;height:300px;">
-          <canvas id="productionChart"></canvas>
-        </div>
-        <div class="valores">
-          <p><strong>Planejado:</strong> 300</p>
-          <p><strong>Testados:</strong> 150</p>
-          <p><strong>Restam:</strong> 150</p>
-        </div>
-      </div>
-      <div class="coluna">
-        <h3>Registros de Testes</h3>
-        <div class="tabela-container">
-          <table class="tabela-testes">
-            <thead>
-              <tr>
-                <th>Transformador</th>
-                <th>Hi-POT</th>
-                <th>JIGA</th>
-                <th>Observação</th>
-              </tr>
-            </thead>
-            <tbody id="tabela-body">
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-    <section class="formulario">
-      <h3>Ler código</h3>
-      <label>Código do transformador
-        <input type="text" class="input-pequeno" placeholder="Escaneie o código">
-        <button>Verificar</button>
-      </label>
-      <p class="msg-sucesso">Teste para T001 iniciado</p>
-      <hr>
-      <div class="radio-block">
-        <span>HI-POT</span>
-        <label><input type="radio" name="hipot"> Aprovado</label>
-        <label><input type="radio" name="hipot"> Reprovado</label>
-      </div>
-      <div class="radio-block">
-        <span>JIGA</span>
-        <label><input type="radio" name="jiga"> Aprovado</label>
-        <label><input type="radio" name="jiga"> Reprovado</label>
-      </div>
-      <label>Observação
-        <input type="text" class="input-observacao" placeholder="Observações sobre o teste">
-      </label>
-      <div class="botoes">
-        <button class="btn-salvar">Salvar</button>
-        <button class="btn-export">Exportar para Excel</button>
-        <button class="btn-export">Exportar para CSV</button>
-        <button class="btn-whatsapp">Compartilhar</button>
-      </div>
-    </section>
-  </main>
-  <script>
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('overlay');
-    const openMenu = document.getElementById('openMenu');
-    const closeMenu = document.getElementById('closeMenu');
 
-    if (openMenu) openMenu.addEventListener('click', () => {
-      sidebar.classList.add('active');
-      overlay.classList.add('active');
-    });
+  <div class="sidebar-section">
+    <div class="section-title" data-toggle="section">
+      Produção <span class="caret">▶</span>
+    </div>
+    <div class="subsection">
+      <button>Planejamento</button>
+      <button>Execução</button>
+      <button>Controle</button>
+    </div>
+  </div>
 
-    if (closeMenu) closeMenu.addEventListener('click', () => {
-      sidebar.classList.remove('active');
-      overlay.classList.remove('active');
-    });
+  <div class="sidebar-section">
+    <div class="section-title" data-toggle="section">
+      Logística <span class="caret">▶</span>
+    </div>
+    <div class="subsection">
+      <button>Estoque</button>
+      <button>Expedição</button>
+      <button>Fornecedores</button>
+    </div>
+  </div>
 
-    overlay.addEventListener('click', () => {
-      sidebar.classList.remove('active');
-      overlay.classList.remove('active');
-    });
+  <div class="sidebar-section">
+    <div class="section-title" data-toggle="section">
+      Qualidade <span class="caret">▶</span>
+    </div>
+    <div class="subsection">
+      <button>Testes</button>
+      <button>Certificações</button>
+      <button>Auditorias</button>
+    </div>
+  </div>
 
-    document.querySelectorAll('.section-title[data-toggle="section"]').forEach(title => {
-      title.addEventListener('click', () => {
-        const parent = title.parentElement;
-        parent.classList.toggle('open');
-      });
-    });
+  <div class="sidebar-section">
+    <div class="section-title" data-toggle="section">
+      Relatórios <span class="caret">▶</span>
+    </div>
+    <div class="subsection">
+      <button>Produção</button>
+      <button>Qualidade</button>
+      <button>Financeiro</button>
+      <button>Auditorias</button>
+    </div>
+  </div>
+</div>
 
-    const ctx = document.getElementById('productionChart').getContext('2d');
-    const productionChart = new Chart(ctx, {
-      type: 'doughnut',
-      data: {
-        labels: ['Aprovados', 'Reprovados', 'Não testados'],
-        datasets: [{
-          data: [100, 50, 150],
-          backgroundColor: ['#4a90e2','#ff7f50','#cccccc']
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { position: 'bottom' },
-          datalabels: {
-            color: '#333',
-            font: { size: 14, weight: 'bold' },
-            formatter: (value, ctx) => {
-              const total = ctx.chart._metasets[0].total || ctx.chart.data.datasets[0].data.reduce((a,b)=>a+b,0);
-              return Math.round((value/total)*100) + '%';
-            }
-          }
-        }
-      },
-      plugins: [ChartDataLabels]
-    });
+<div id="overlay" class="overlay"></div>
 
-    const tabelaBody = document.getElementById('tabela-body');
+<main class="content">
 
-    const reproSet = new Set();
-    while (reproSet.size < 50) {
-      reproSet.add(Math.floor(Math.random() * 150) + 1); // 1..150
+<section class="topo">
+
+<div class="grafico">
+  <div style="width:400px;height:300px;">
+    <canvas id="productionChart"></canvas>
+  </div>
+
+  <div class="valores">
+    <p><strong>Planejado:</strong> <span id="planejado">300</span></p>
+    <p><strong>Testados:</strong> <span id="testados">0</span></p>
+    <p><strong>Restam:</strong> <span id="restam">300</span></p>
+  </div>
+</div>
+
+<div class="coluna">
+  <h3>Registros de Testes</h3>
+  <div class="tabela-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Transformador</th>
+          <th>Hi-POT</th>
+          <th>JIGA</th>
+          <th>Observação</th>
+        </tr>
+      </thead>
+      <tbody id="tabela-body"></tbody>
+    </table>
+  </div>
+</div>
+
+</section>
+
+<section class="formulario">
+
+<h3>Ler código</h3>
+
+<label>
+Código do transformador
+<input id="codigoInput" type="text" class="input-pequeno" placeholder="Escaneie o código">
+<button id="btnVerificar">Verificar</button>
+</label>
+
+<p id="msgStatus" class="msg-sucesso"></p>
+
+<hr>
+
+<div class="radio-block">
+<span>HI-POT</span>
+<label><input type="radio" name="hipot" value="Aprovado"> Aprovado</label>
+<label><input type="radio" name="hipot" value="Reprovado"> Reprovado</label>
+</div>
+
+<div class="radio-block">
+<span>JIGA</span>
+<label><input type="radio" name="jiga" value="Aprovado"> Aprovado</label>
+<label><input type="radio" name="jiga" value="Reprovado"> Reprovado</label>
+</div>
+
+<label>
+Observação
+<input id="observacaoInput" type="text" class="input-observacao" placeholder="Observações sobre o teste">
+</label>
+
+<div class="botoes">
+<button class="btn-salvar" id="btnSalvar">Salvar</button>
+<button class="btn-export" id="btnExcel">Exportar Excel</button>
+<button class="btn-export" id="btnCSV">Exportar CSV</button>
+<button class="btn-whatsapp" id="btnCompartilhar">Compartilhar</button>
+</div>
+
+</section>
+
+</main>
+
+<script>
+let codigoAtual=null;
+let historico=JSON.parse(localStorage.getItem("historico"))||[];
+
+const tabelaBody=document.getElementById("tabela-body");
+
+for(let i=1;i<=300;i++){
+  let tr=document.createElement("tr");
+  tr.innerHTML=`<td>T${String(i).padStart(3,'0')}</td><td></td><td></td><td></td>`;
+  tabelaBody.appendChild(tr);
+}
+
+function carregarDadosSalvos(){
+  const ultimo={};
+  historico.forEach(r=>ultimo[r.codigo]=r);
+
+  document.querySelectorAll("#tabela-body tr").forEach(tr=>{
+    let cod=tr.children[0].textContent;
+    if(ultimo[cod]){
+      tr.children[1].textContent=ultimo[cod].hipot;
+      tr.children[2].textContent=ultimo[cod].jiga;
+      tr.children[3].textContent=ultimo[cod].obs;
     }
+  });
+}
 
-    const erros = ["matéria prima", "curto"];
-    let countOperacional = 0;
+const ctx=document.getElementById("productionChart").getContext("2d");
 
-    for (let i = 1; i <= 300; i++) {
-      const tr = document.createElement('tr');
-      const td1 = document.createElement('td');
-      const td2 = document.createElement('td');
-      const td3 = document.createElement('td');
-      const td4 = document.createElement('td');
-
-      td1.textContent = `T${String(i).padStart(3,'0')}`;
-
-      if (i <= 150) {
-        if (reproSet.has(i)) {
-          let failHipot = Math.random() < 0.6;
-          let failJiga  = Math.random() < 0.6;
-
-          if (!failHipot && !failJiga) {
-            if (Math.random() < 0.5) failHipot = true;
-            else failJiga = true;
-          }
-
-          td2.textContent = failHipot ? "Reprovado" : "Aprovado";
-          td3.textContent = failJiga ? "Reprovado" : "Aprovado";
-
-          const probOperacional = 0.08;
-          if (countOperacional < 5 && Math.random() < probOperacional) {
-            td4.textContent = "operacional";
-            countOperacional++;
-          } else {
-            td4.textContent = erros[Math.floor(Math.random() * erros.length)];
-          }
-        } else {
-          td2.textContent = "Aprovado";
-          td3.textContent = "Aprovado";
-          td4.textContent = "-";
+const chart=new Chart(ctx,{
+  type:"doughnut",
+  data:{
+    labels:["Aprovados","Reprovados","Não testados"],
+    datasets:[{
+      data:[0,0,300],
+      backgroundColor:["#4a90e2","#ff7f50","#cccccc"]
+    }]
+  },
+  options:{
+    plugins:{
+      legend:{position:"bottom"},
+      tooltip:{
+        callbacks:{
+          label:(c)=>`${c.label}: ${c.raw}`
         }
-      } else {
-        td2.textContent = "";
-        td3.textContent = "";
-        td4.textContent = "";
+      },
+      datalabels:{
+        formatter:(v)=>{
+          if(v===0) return "";
+          return v;
+        }
       }
-
-      tr.append(td1, td2, td3, td4);
-      tabelaBody.appendChild(tr);
     }
+  },
+  plugins:[ChartDataLabels]
+});
 
-    console.log("Reprovados (indices):", Array.from(reproSet).sort((a,b)=>a-b));
-    console.log("Total operacional usados:", countOperacional);
-  </script>
+function atualizarGrafico(){
+  let a=0,r=0,n=0,total=0;
+
+  document.querySelectorAll("#tabela-body tr").forEach(tr=>{
+    if(tr.style.display==="none") return;
+
+    total++;
+
+    let h=tr.children[1].textContent;
+    let j=tr.children[2].textContent;
+
+    if(!h&&!j)n++;
+    else if(h==="Aprovado"&&j==="Aprovado")a++;
+    else r++;
+  });
+
+  chart.data.datasets[0].data=[a,r,n];
+  chart.update();
+
+  document.getElementById("testados").textContent=a+r;
+  document.getElementById("restam").textContent=n;
+  document.getElementById("planejado").textContent=total;
+}
+
+document.getElementById("filtroInput").oninput=(e)=>{
+  let val=e.target.value.toLowerCase();
+
+  document.querySelectorAll("#tabela-body tr").forEach(tr=>{
+    let txt=tr.textContent.toLowerCase();
+    tr.style.display=txt.includes(val)?"":"none";
+  });
+
+  atualizarGrafico();
+};
+
+document.querySelectorAll('[data-toggle="section"]').forEach(el=>{
+  el.onclick=()=>el.parentElement.classList.toggle("open");
+});
+
+btnVerificar.onclick=()=>{
+  let c=codigoInput.value.trim().toUpperCase();
+
+  if(!c){
+    msgStatus.textContent="Bipe o transformador primeiro!";
+    msgStatus.className="msg-aviso";
+    return;
+  }
+
+  let ok=false;
+
+  document.querySelectorAll("#tabela-body tr").forEach(tr=>{
+    if(tr.children[0].textContent===c){
+      codigoAtual=tr;
+      ok=true;
+    }
+  });
+
+  msgStatus.textContent=ok?"Teste iniciado":"Código inexistente";
+  msgStatus.className=ok?"msg-sucesso":"msg-aviso";
+};
+
+btnSalvar.onclick=()=>{
+  if(!codigoAtual){
+    msgStatus.textContent="Bipe o transformador primeiro!";
+    msgStatus.className="msg-aviso";
+    return;
+  }
+
+  let h=document.querySelector('input[name="hipot"]:checked');
+  let j=document.querySelector('input[name="jiga"]:checked');
+
+  if(!h||!j){
+    msgStatus.textContent="Preencha os testes!";
+    msgStatus.className="msg-aviso";
+    return;
+  }
+
+  let cod=codigoAtual.children[0].textContent;
+  let obs=observacaoInput.value||"-";
+
+  codigoAtual.children[1].textContent=h.value;
+  codigoAtual.children[2].textContent=j.value;
+  codigoAtual.children[3].textContent=obs;
+
+  historico.push({codigo:cod,hipot:h.value,jiga:j.value,obs,data:new Date().toLocaleString()});
+  localStorage.setItem("historico",JSON.stringify(historico));
+
+  atualizarGrafico();
+
+  msgStatus.textContent="Teste concluído";
+  msgStatus.className="msg-sucesso";
+};
+
+btnCSV.onclick=()=>{
+  let csv="codigo,hipot,jiga,obs,data\n";
+  historico.forEach(r=>{
+    csv+=`${r.codigo},${r.hipot},${r.jiga},${r.obs},${r.data}\n`;
+  });
+
+  let a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv]));
+  a.download="historico.csv";
+  a.click();
+};
+
+btnExcel.onclick=()=>{
+  let ws=XLSX.utils.json_to_sheet(historico);
+  let wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,"dados");
+  XLSX.writeFile(wb,"historico.xlsx");
+};
+
+btnCompartilhar.onclick=()=>{
+  localStorage.clear();
+  location.reload();
+};
+
+openMenu.onclick=()=>{sidebar.classList.add("active");overlay.classList.add("active");};
+closeMenu.onclick=()=>{sidebar.classList.remove("active");overlay.classList.remove("active");};
+overlay.onclick=()=>{sidebar.classList.remove("active");overlay.classList.remove("active");};
+
+carregarDadosSalvos();
+atualizarGrafico();
+</script>
+
 </body>
 </html>
