@@ -300,6 +300,16 @@ button:active {
   margin-bottom: 5px;
 }
 
+.msg-aviso {
+  color: #ff9800;
+  margin-bottom: 5px;
+}
+
+.msg-erro {
+  color: #ff5722;
+  margin-bottom: 5px;
+}
+
 @media (max-width: 768px) {
   .topo {
     flex-direction: column;
